@@ -20,6 +20,9 @@
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap');
+  
   :root {
     --bg: #06060f;
     --bg2: #0b0b1a;
@@ -45,25 +48,30 @@
   * { margin:0; padding:0; box-sizing:border-box; }
 
   body {
+    overflow-y: auto;
     background: var(--bg);
     color: var(--text);
     font-family: 'Inter', sans-serif;
     font-size: 14px;
-    height: 100vh;
-    overflow: hidden;
     background-image:
       linear-gradient(rgba(0,245,212,0.02) 1px, transparent 1px),
       linear-gradient(90deg, rgba(0,245,212,0.02) 1px, transparent 1px);
     background-size: 40px 40px;
   }
 
+  html::-webkit-scrollbar {
+    width: 6px;
+}
+html::-webkit-scrollbar-thumb {
+    background: var(--border); /* Or your preferred theme color */
+    border-radius: 10px;
+}
   /* ── HEADER ─────────────────────────────── */
   header {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
     padding: 12px 24px;
     background: linear-gradient(180deg, #0a0a1e 0%, #06060f 100%);
     border-bottom: 1px solid #1a1a38;
@@ -78,14 +86,16 @@
     opacity: 0.5;
   }
   .header-title {
-    font-family: 'Orbitron', monospace;
-    font-size: 30px;
-    font-weight: 900;
-    letter-spacing: 3px;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin-bottom: 1px;
     background: linear-gradient(90deg, var(--v-accent), #7c3aed, var(--d-accent));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-transform: uppercase;
+    background-clip: text;
   }
   .header-badge {
     display: flex;
@@ -121,8 +131,6 @@
   .panels-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    height: calc(100vh - 57px);
-    overflow: hidden;
   }
 
   .panel {
@@ -136,7 +144,6 @@
   .panel-header {
     display: flex;
     align-items: center;
-    gap: 12px;
     padding: 14px 20px;
     background: var(--bg2);
     border-bottom: 1px solid var(--border);
@@ -170,16 +177,15 @@
   .geo3d-panel .panel-count { background: var(--d-dim); color: var(--d-accent); border: 1px solid rgba(247,37,133,0.2); }
 
   .panel-body {
-    overflow-y: auto;
-    flex: 1;
     padding: 12px;
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
   }
-  .panel-body::-webkit-scrollbar { width: 2px; }
+
+.panel-body::-webkit-scrollbar { width: 2px; }
   .panel-body::-webkit-scrollbar-track { background: transparent; }
   .panel-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 200px; }
-
+  
   /* ── ACCORDION ───────────────────────────── */
   details {
     margin-bottom: 8px;
@@ -331,9 +337,6 @@
     margin: 10px 0;
   }
 
-  /* ── SCROLLBAR GLOBAL ─ */
-  * { scrollbar-gutter: stable; }
-
   mjx-container[display="true"] { margin: 4px 0 !important; overflow-x: auto; }
 </style>
 </head>
@@ -341,7 +344,7 @@
 
 <header>
   
-  <h1 class="header-title">Vector & Formula Compendium</h1>
+  <h1 class="header-title">Vector & 3D Formula Compendium</h1>
   
   <div class="row">
     <div class="header-badge">
