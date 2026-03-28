@@ -88,15 +88,35 @@
     text-transform: uppercase;
   }
   .header-badge {
+    display: flex;
+    flex-direction: row;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
     color: var(--text-dim);
     border: 1px solid var(--border);
     padding: 2px 8px;
-    border-radius: 3px;
+    border-radius: 5px;
     letter-spacing: 2px;
   }
+  
+  .author {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 5px;
+    letter-spacing: 2px;
+  }
+  
+  .row {
+    display: flex;
+    gap: 10px;
+    flex-direction: row;
+    padding: 20px 5px;
+  }
 
+  
   /* ── PANELS ──────────────────────────────── */
   .panels-container {
     display: grid;
@@ -156,9 +176,9 @@
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
   }
-  .panel-body::-webkit-scrollbar { width: 4px; }
+  .panel-body::-webkit-scrollbar { width: 2px; }
   .panel-body::-webkit-scrollbar-track { background: transparent; }
-  .panel-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .panel-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 200px; }
 
   /* ── ACCORDION ───────────────────────────── */
   details {
@@ -322,8 +342,18 @@
 <header>
   
   <h1 class="header-title">Vector & Formula Compendium</h1>
-  <h4 class="header-badge">JEE ADV </h4>
-  <h4 class="header-badge">Made by -UnknownShadow08 </h4>
+  
+  <div class="row">
+    <div class="header-badge">
+      <h4> JEE ADV </h4>
+    </div>
+    
+    <div class="author">
+      <h4> Made by -UnknownShadow08 </h4>
+    </div>
+  </div>
+    
+  
 </header>
 
 <div class="panels-container">
